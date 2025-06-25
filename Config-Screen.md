@@ -77,6 +77,8 @@ But you can easily add your own widget or replace pre-existing ones.
 
 For that, you can use `ConfigWidgetRegistry.getInstance().registerComponent(Class<?> componentClass, Function<WidgetFactory, AbstractWidget> component)`to register your own widget for wanted class. This need to be call in your Client Init method.
 
+*An exemple for registering a Widget for the Boolean.class*
+
 ```java 
 
 public class ClientMainClass {
