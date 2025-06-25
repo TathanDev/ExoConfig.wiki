@@ -30,3 +30,42 @@ public class Config {
     }
 }
 ```
+
+## Screen Registering
+
+ExoConfig handle config screen registering only on Neoforge *for the moment*.
+
+### Neoforge Screen Registering
+
+In your init method, use `PlatformHelper#registerConfigScreen`. This method takes two argument : your modid and your config field.
+
+```java
+
+public final class ExoConfig {
+
+    public static final String MOD_ID = "exoconfig";
+    public static MyConfigClass EXO_CONFIG;
+
+    public static void init() {
+        EXO_CONFIG = ConfigsRegistry.getInstance().registerConfig(new Config(), EXO_CONFIG);
+        PlatformHelper.registerConfigScreen(MOD_ID, EXO_CONFIG);
+    }
+```
+
+### Fabric Screen Registering
+
+You can register your screen with differents mod, here I will use [https://modrinth.com/mod/modmenu/](ModMenu).
+I suppose you have read the `[https://github.com/TerraformersMC/ModMenu?tab=readme-ov-file#getting-started](ModMenu Wiki)`.
+
+In your `ModMenuCompat` class that implements ModMenuApi, use the `ConfigScreen` class for your screen.
+
+```java
+public class ModMenuCompat implements ModMenuApi {
+    
+    public static Screen createModsScreen(Screen previous) {
+        return new ConfigScreen<>(previous, ModMainClass.EXO_CONFIG);
+    }
+
+}
+```
+
