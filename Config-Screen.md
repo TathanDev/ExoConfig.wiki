@@ -55,7 +55,7 @@ public final class ExoConfig {
 ### Fabric Screen Registering
 
 You can register your screen with differents mod, here I will use [https://modrinth.com/mod/modmenu/](ModMenu).
-I suppose you have read the `[https://github.com/TerraformersMC/ModMenu?tab=readme-ov-file#getting-started](ModMenu Wiki)`.
+I suppose you have read the [https://github.com/TerraformersMC/ModMenu?tab=readme-ov-file#getting-started](`ModMenu Wiki`).
 
 In your `ModMenuCompat` class that implements ModMenuApi, use the `ConfigScreen` class for your screen.
 
@@ -69,3 +69,38 @@ public class ModMenuCompat implements ModMenuApi {
 }
 ```
 
+## Custom Entry Widget
+
+Like I said, ExoConfig automatically creates your Config Screen and use pre-made widget for certains types likes `Int`, `Double`, `Float`, `String` or `Boolean`.
+
+But you can easily add your own widget or replace pre-existing ones.
+
+For that, you can use `ConfigWidgetRegistry.getInstance().registerComponent(Class<?> componentClass, Function<WidgetFactory, AbstractWidget> component)`to register your own widget for wanted class. This need to be call in your Client Init method.
+
+```java 
+
+public class ClientMainClass {
+
+    public static void init() {
+        registerWidgetEntry();
+    }
+
+    public static void registerWidgetEntry() {
+
+        ConfigWidgetRegistry.getInstance().registerComponent(Boolean.class,
+                (factory) -> {
+                    StateButton button = new StateButton(0, 0, 150, 20, Component.literal("StateButton"), (boolean) factory.defaultValue(), (b) -> {
+                        try {
+                            factory.field().set(factory.configInstance(), b);
+                        } catch (IllegalAccessException e) {}
+                    });
+
+                    if(ScreenUtils.showTooltip(factory.field())) button.setTooltip(Tooltip.create(factory.description()));
+                    return button;
+                }
+        );
+
+    }
+
+}
+```
