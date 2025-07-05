@@ -14,15 +14,15 @@ You can modify the config screen by using ScreenInfos annotations. These Annotat
 @ConfigInfos(name = "test-config")
 public class Config {
 
-    @ScreenInfos.NoDescription
-    public String name = "TestConfig";
-
     @ScreenInfos.Hidden
     public boolean secretEntry = true;
     
     @ScreenInfos.InnerConfig
     public InnerConfig innerConfig = new InnerConfig();
     
+    @ScreenInfos.Description(value = "This is a test configuration file.", translate = false)
+    public String name = "TestConfig";
+
     public static class InnerConfig {
         
         public String innerValue = "Inner Value";
