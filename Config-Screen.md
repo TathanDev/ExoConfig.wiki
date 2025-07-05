@@ -6,9 +6,9 @@ ExoConfig automatically create a config screen for your mod's config !
 
 You can modify the config screen by using ScreenInfos annotations. These Annotations need to be put on the wanted field in your `ConfigClass`
 
-- @ScreenInfos.NoDescription : Remove the description tooltip for this entry in the config screen
-- @ScreenInfos.Hidden : Hide the entry in the config screen
-- @ScreenInfos.InnerConfig: Set the field to an Inner config. This need to be applied to a Inner Class used as a field.
+- `@ScreenInfos.Hidden` : Hide the entry in the config screen
+- `@ScreenInfos.InnerConfig` : Set the field to an Inner config. This need to be applied to a Inner Class used as a field.
+- `@ScreenInfos.Description` : Set the description of a field. Require a string. This string will be the `translation` of the description if translatable is set to `true`. Otherwise, the field description will be the string passed.
 
 ```java
 @ConfigInfos(name = "test-config")
