@@ -12,7 +12,11 @@ The @ConfigInfos need two parameters : the `name` of the config and the `side` o
 @ConfigInfos(name = "test-config")
 public class MyConfigClass {
 
-    @ScreenInfos.NoDescription
+    @ConfigInfos.PossibleStringValues({
+            "TestConfig",
+            "MyConfig",
+            "CoolFig"
+    })
     public String name = "TestConfig";
 
     @ConfigInfos.FileDescription("This is a test config file for ExoConfig.")
