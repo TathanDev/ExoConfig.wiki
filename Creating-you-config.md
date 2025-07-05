@@ -80,9 +80,42 @@ You can find an exemple here : [RangedNumber.java](https://github.com/TathanDev/
 In your mod init method, use the `ConfigTypesRegistry#register` method. This method require your type class and a consumer that return an exemple of your type.
 
 ```java
-    public static void init() {
+public static void init() {
 
-        ConfigTypesRegistry.register(RangedNumber.class, () -> new RangedNumber(0, 100, 50));
+    ConfigTypesRegistry.register(RangedNumber.class, () -> new RangedNumber(0, 100, 50));
 
+}
+```
+
+
+**Alternative**
+
+You may want to register a custom behavior for an already existing class. This is possible. Use the `ConfigTypesRegistry#register` method that requires the class type and the serializer and deserializer.
+
+```java
+public class ResourceLocationType {
+
+    public static JsonElement serialize(ResourceLocation src, Type typeOfSrc, JsonSerializationContext context) {
+        return new JsonPrimitive(src.toString());
     }
+
+    public static ResourceLocation deserialize(JsonElement json, Type typeOfT, JsonDeserializationContext context) {
+        if (json.isJsonPrimitive()) {
+            JsonPrimitive obj = json.getAsJsonPrimitive();
+            return ResourceLocation.parse(obj.getAsString());
+
+        }
+        throw new IllegalArgumentException("Invalid JSON for ResourceLocation: " + json);
+    }
+
+}
+```
+
+and then register it :
+
+```java
+public static void init() {
+
+    ConfigTypesRegistry.register(ResourceLocation.class, ResourceLocationType::serialize, ResourceLocationType::deserialize);
+}
 ```
