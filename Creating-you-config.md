@@ -60,4 +60,29 @@ public final class MyMod {
 
 Now, you can use your config in your code !
 
+# Custom Config Type
 
+ExoConfig support almost every types of Java. But sometimes, some types can be serialize badly or problems may happen. That's why ExoConfig allow you to create custom Type with custom serializer, deserializer and post validation.
+
+## Creating your Type
+
+For this, you need to create a class that implements [`ConfigType<?>`](https://github.com/TathanDev/ExoConfig/blob/master/common/src/main/java/fr/tathan/exoconfig/common/types/ConfigType.java) with `?` being your type. This interface contains three methods :
+
+- `serialize` : transform your type to a json element
+- `deserialize` : transform a json element to your type
+- `postValidation` : Handle post validation logic. For exemple, the [`RangedNumber`](https://github.com/TathanDev/ExoConfig/blob/master/common/src/main/java/fr/tathan/exoconfig/common/types/RangedNumber.java) throw an exception if the value is higher or lower than the minimums and maximums.
+
+*Exemple*
+You can find an exemple here : [RangedNumber.java](https://github.com/TathanDev/ExoConfig/blob/master/common/src/main/java/fr/tathan/exoconfig/common/types/RangedNumber.java)
+
+## Registering your type
+
+In your mod init method, use the `ConfigTypesRegistry#register` method. This method require your type class and a consumer that return an exemple of your type.
+
+```java
+    public static void init() {
+
+        ConfigTypesRegistry.register(RangedNumber.class, () -> new RangedNumber(0, 100, 50));
+
+    }
+```
