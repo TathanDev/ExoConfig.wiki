@@ -26,8 +26,11 @@ As you see in this exemple, some field two differents types of annotations. Let 
 
 ## Field Annotations
 
-- @ConfigInfos.FileDescription : this annotation take a `string` and allow to set comment directly in `file.json` generated.
+- `@ConfigInfos.FileDescription` : this annotation take a `string` and allow to set comment directly in `file.json` generated.
 
+- `@ConfigInfos.PossibleStringValues` : this annotation take an array of `string` and set the possible values for a string field .
+
+- `@ConfigInfos.PossibleIntValues` : this annotation take an array of `integer` and set the possible values for an integer field.
 
 # Register your config
 
